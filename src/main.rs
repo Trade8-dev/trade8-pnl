@@ -54,7 +54,7 @@ fn extend_router(app: Router<Arc<PnlState>>, _state: Arc<PnlState>) -> Router<Ar
         .route("/v1/pnl/office", get(office_summary))
         .route("/v1/pnl/traders", get(trader_board))
         .route("/v1/pnl/session-close", post(session_close))
-        // Admin RFW pages.
+        // Admin SDUI pages.
         .route("/v1/admin/ui/{*page}", get(admin_ui::get_admin_ui))
         // ── Shield policy-admin API (shared
         // implementation; handlers generic over this state via HasPolicyAdmin).

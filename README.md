@@ -61,7 +61,7 @@ graph TD
     DK -- "SSE consume (group trade8:pnl:desk)" --> CONS
     ENG -- summaries --> RISK[Trade8:Risk<br/>loss ladder]
     ST -- "outbox rows via shell relay" --> BUS[sentin8:bus]
-    API -- "JWT via BFF" --> TRADER[etrader app / Dash RFW]
+    API -- "JWT via BFF" --> TRADER[etrader app / Dash SDUI]
 ```
 
 Fills apply to per-(trader, symbol) books; marks (prints) refresh unrealized

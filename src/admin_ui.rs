@@ -3,14 +3,14 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Trade8:Pnl
 // SPDX-License-Identifier: Apache-2.0
 
-//! Trade8:Pnl admin UI - RFW pages + data endpoints.
+//! Trade8:Pnl admin UI - SDUI pages + data endpoints.
 
 use axum::extract::{Path, Query, State};
 use axum::http::HeaderMap;
 use axum::Json;
-use sentin8::rfw::page::AdminPage;
-use sentin8::rfw::response::AdminUiResponse;
-use sentin8::rfw::widget::*;
+use sentin8::sdui::page::AdminPage;
+use sentin8::sdui::response::AdminUiResponse;
+use sentin8::sdui::widget::*;
 
 use crate::PnlState;
 
@@ -32,8 +32,8 @@ fn col(key: &str, label: &str) -> WidgetDataTableColumn {
         format: None,
     }
 }
-fn table(columns: Vec<WidgetDataTableColumn>, endpoint: &str) -> RemoteWidget {
-    RemoteWidget::DataTable(WidgetDataTable {
+fn table(columns: Vec<WidgetDataTableColumn>, endpoint: &str) -> SduiWidget {
+    SduiWidget::DataTable(WidgetDataTable {
         columns,
         data_endpoint: endpoint.into(),
         sortable: true,
@@ -44,11 +44,11 @@ fn table(columns: Vec<WidgetDataTableColumn>, endpoint: &str) -> RemoteWidget {
         row_actions: vec![],
     })
 }
-fn card(title: &str, body: &str) -> RemoteWidget {
-    RemoteWidget::Card(WidgetCard {
+fn card(title: &str, body: &str) -> SduiWidget {
+    SduiWidget::Card(WidgetCard {
         title: Some(title.into()),
         subtitle: None,
-        children: vec![RemoteWidget::Text(WidgetText {
+        children: vec![SduiWidget::Text(WidgetText {
             text: body.into(),
             text_type: WidgetTextType::Body,
             align: TextAlign::Left,
@@ -61,7 +61,7 @@ fn card(title: &str, body: &str) -> RemoteWidget {
     get,
     path = "/v1/admin/ui/{page}",
     responses(
-        (status = 200, description = "OK", body = sentin8::rfw::AdminUiResponse),
+        (status = 200, description = "OK", body = sentin8::sdui::AdminUiResponse),
         (status = 401, description = "Not authenticated"),
         (status = 403, description = "Forbidden"),
     ),
@@ -69,7 +69,7 @@ fn card(title: &str, body: &str) -> RemoteWidget {
     tag = "trade8-admin",
 )]
 
-/// `GET /v1/admin/ui/{page}` - RFW definitions.
+/// `GET /v1/admin/ui/{page}` - SDUI definitions.
 pub async fn get_admin_ui(
     State(_st): State<std::sync::Arc<PnlState>>,
     headers: HeaderMap,

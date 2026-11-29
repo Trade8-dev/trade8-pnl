@@ -208,7 +208,7 @@ erDiagram
 | `GET /v1/pnl/traders` | `trade8:pnl:env:read` | all-trader board (DB truth) |
 | `POST /v1/pnl/session-close` | `trade8:pnl:env:read` | Cron proxy-back persist pass |
 
-### Admin (RFW `GET /v1/admin/ui/{page}`)
+### Admin (SDUI `GET /v1/admin/ui/{page}`)
 
 | Page | Data endpoint |
 |---|---|
